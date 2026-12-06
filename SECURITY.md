@@ -8,7 +8,7 @@ Die Paketmetadaten nennen derzeit Version 0.3.0. Diese Richtlinie verspricht kei
 
 ### Sicherheitslücken melden
 
-Bitte melde Schwachstellen nicht öffentlich. Verwende [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/usmc/security/advisories/new). Falls dieser Weg nicht verfügbar ist, nutze `security@ellmos.ai`. Füge, soweit möglich, betroffene Version, Reproduktionsschritte und beobachtete Auswirkungen bei. Teile keine echten Nutzerdaten oder Zugangsdaten in einem Bericht.
+Bitte melde Schwachstellen nicht öffentlich. Verwende [GitHub Private Vulnerability Reporting](https://github.com/open201miles/usmc/security/advisories/new). Falls dieser Weg nicht verfügbar ist, nutze `security@ellmos.ai`. Füge, soweit möglich, betroffene Version, Reproduktionsschritte und beobachtete Auswirkungen bei. Teile keine echten Nutzerdaten oder Zugangsdaten in einem Bericht.
 
 ### Reaktionsziele
 
@@ -32,7 +32,7 @@ The package metadata currently declares version 0.3.0. This policy does not prom
 
 ### Reporting a vulnerability
 
-Please do not disclose vulnerabilities in a public issue. Use [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/usmc/security/advisories/new). If that route is unavailable, contact `security@ellmos.ai`. Include the affected version, reproduction steps, and observed impact where possible. Do not include real user data or credentials in a report.
+Please do not disclose vulnerabilities in a public issue. Use [GitHub Private Vulnerability Reporting](https://github.com/open201miles/usmc/security/advisories/new). If that route is unavailable, contact `security@ellmos.ai`. Include the affected version, reproduction steps, and observed impact where possible. Do not include real user data or credentials in a report.
 
 ### Response targets
 

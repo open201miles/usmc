@@ -2,7 +2,7 @@
 
 # USMC — United Shared Memory Client
 
-[![CI](https://github.com/ellmos-ai/usmc/actions/workflows/ci.yml/badge.svg)](https://github.com/ellmos-ai/usmc/actions/workflows/ci.yml)
+[![CI](https://github.com/open201miles/usmc/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/usmc/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/Tests-188%20passed%20%7C%20100%25-brightgreen.svg)](#install-and-try)
 [![Dependabot](https://img.shields.io/badge/Dependabot-active-brightgreen.svg)](.github/dependabot.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -13,7 +13,7 @@
 **Языки:** [English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [العربية](README_ar.md) · [हिन्दी](README_hi.md) · [বাংলা](README_bn.md)
 
 <!-- lang-only: en,fr,pt,ru,zh,ja,ar,hi,bn -->
-> Эта краткая стартовая страница заменяет прежний длинный файл `README.md` из [исходного коммита `bf281f1`](https://github.com/ellmos-ai/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README.md). Его исправленная архивная редакция теперь находится в [docs/archive/README.full.en.md](docs/archive/README.full.en.md) (на английском языке); ссылка на коммит сохраняет первоначальную версию.
+> Эта краткая стартовая страница заменяет прежний длинный файл `README.md` из [исходного коммита `bf281f1`](https://github.com/open201miles/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README.md). Его исправленная архивная редакция теперь находится в [docs/archive/README.full.en.md](docs/archive/README.full.en.md) (на английском языке); ссылка на коммит сохраняет первоначальную версию.
 <!-- /lang-only -->
 
 USMC — это пакет Python и CLI, который хранит факты, извлечённые уроки, рабочие заметки и передачи состояния сессий в SQLite. Объявленный список прямых зависимостей времени выполнения пуст; требуется Python 3.10 или новее.
@@ -50,7 +50,7 @@ graph LR
 Установка из Git-репозитория (требуются инструменты Git/пакетирования Python и доступ к сети):
 
 ```console
-python -m pip install "git+https://github.com/ellmos-ai/usmc.git"
+python -m pip install "git+https://github.com/open201miles/usmc.git"
 usmc --help
 usmc status
 ```
@@ -78,8 +78,8 @@ print(client.generate_context())
 ## Связанные проекты
 
 [BACH](https://github.com/ellmos-ai/bach) может использовать опциональную схему общей памяти, определённую в файле `memory_union.contract.json` проекта USMC; подробности миграции и подключения см. в полном руководстве. Это описывает связь на уровне схемы данных, а не автоматическую установку или границу безопасности.
-[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) включает USMC как компонент курируемой памяти в автономный исследовательский стек; его установщик загружает USMC из зафиксированного Git-коммита. Это описывает состав данного стека, а не гарантию установки или запуска со стороны USMC.
-[GARDENER](https://github.com/ellmos-ai/gardener) предоставляет опциональные шаблоны источников только для чтения для снимков-реплик USMC; они отключены по умолчанию и требуют отдельного снимка синхронизации и явного включения со стороны вызывающей стороны.
+[ellmos-stack](https://github.com/open201miles/201miles-stack) включает USMC как компонент курируемой памяти в автономный исследовательский стек; его установщик загружает USMC из зафиксированного Git-коммита. Это описывает состав данного стека, а не гарантию установки или запуска со стороны USMC.
+[GARDENER](https://github.com/open201miles/gardener) предоставляет опциональные шаблоны источников только для чтения для снимков-реплик USMC; они отключены по умолчанию и требуют отдельного снимка синхронизации и явного включения со стороны вызывающей стороны.
 
 ## Лицензия
 

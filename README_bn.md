@@ -2,7 +2,7 @@
 
 # USMC — United Shared Memory Client
 
-[![CI](https://github.com/ellmos-ai/usmc/actions/workflows/ci.yml/badge.svg)](https://github.com/ellmos-ai/usmc/actions/workflows/ci.yml)
+[![CI](https://github.com/open201miles/usmc/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/usmc/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/Tests-188%20passed%20%7C%20100%25-brightgreen.svg)](#install-and-try)
 [![Dependabot](https://img.shields.io/badge/Dependabot-active-brightgreen.svg)](.github/dependabot.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -13,7 +13,7 @@
 **ভাষাসমূহ:** [English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [العربية](README_ar.md) · [हिन्दी](README_hi.md) · [বাংলা](README_bn.md)
 
 <!-- lang-only: en,fr,pt,ru,zh,ja,ar,hi,bn -->
-> এই সংক্ষিপ্ত প্রবেশদ্বারটি [উৎস কমিট `bf281f1`](https://github.com/ellmos-ai/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README.md)-এর পূর্বের দীর্ঘ `README.md`-এর স্থলাভিষিক্ত। এর সংশোধিত সংরক্ষণাগার সংস্করণ এখন [docs/archive/README.full.en.md](docs/archive/README.full.en.md) (ইংরেজিতে)-এ রয়েছে; লিঙ্ক করা কমিটটি মূল উৎস সংস্করণটি সংরক্ষণ করে।
+> এই সংক্ষিপ্ত প্রবেশদ্বারটি [উৎস কমিট `bf281f1`](https://github.com/open201miles/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README.md)-এর পূর্বের দীর্ঘ `README.md`-এর স্থলাভিষিক্ত। এর সংশোধিত সংরক্ষণাগার সংস্করণ এখন [docs/archive/README.full.en.md](docs/archive/README.full.en.md) (ইংরেজিতে)-এ রয়েছে; লিঙ্ক করা কমিটটি মূল উৎস সংস্করণটি সংরক্ষণ করে।
 <!-- /lang-only -->
 
 USMC একটি Python প্যাকেজ এবং CLI যা SQLite-এ তথ্য, অভিজ্ঞতালব্ধ শিক্ষা, কাজের নোট এবং সেশন হ্যান্ডঅফ সংরক্ষণ করে। ঘোষিত সরাসরি রানটাইম ডিপেন্ডেন্সি তালিকাটি ফাঁকা; এর জন্য Python 3.10 বা তার নতুন সংস্করণ প্রয়োজন।
@@ -50,7 +50,7 @@ graph LR
 Git উৎস থেকে ইনস্টল করুন (এর জন্য Git/Python প্যাকেজিং টুল এবং নেটওয়ার্ক অ্যাক্সেস প্রয়োজন):
 
 ```console
-python -m pip install "git+https://github.com/ellmos-ai/usmc.git"
+python -m pip install "git+https://github.com/open201miles/usmc.git"
 usmc --help
 usmc status
 ```
@@ -78,8 +78,8 @@ print(client.generate_context())
 ## সংশ্লিষ্ট প্রকল্পসমূহ
 
 [BACH](https://github.com/ellmos-ai/bach) USMC-এর `memory_union.contract.json` দ্বারা সংজ্ঞায়িত ঐচ্ছিক শেয়ার্ড-মেমরি স্কিমা ব্যবহার করতে পারে; মাইগ্রেশন এবং অপ্ট-ইন সংক্রান্ত বিস্তারিত সম্পূর্ণ নির্দেশিকায় দেখুন। এটি কেবল একটি স্কিমা সম্পর্কের বর্ণনা, স্বয়ংক্রিয় ইনস্টলেশন বা কোনো নিরাপত্তা সীমা নয়।
-[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) একটি স্ব-হোস্টেড গবেষণা স্ট্যাকে তার কিউরেটেড-মেমরি উপাদান হিসেবে USMC-কে অন্তর্ভুক্ত করে; এর ইনস্টলার একটি পিন করা Git কমিট থেকে USMC সংগ্রহ করে। এটি সেই স্ট্যাকের গঠনের বর্ণনা, USMC কর্তৃক প্রদত্ত কোনো ইনস্টলেশন বা চালুর নিশ্চয়তা নয়।
-[GARDENER](https://github.com/ellmos-ai/gardener) USMC রেপ্লিকা স্ন্যাপশটের জন্য ঐচ্ছিক শুধুমাত্র-পঠনযোগ্য (read-only) সোর্স টেমপ্লেট সরবরাহ করে; এগুলো ডিফল্টভাবে নিষ্ক্রিয় থাকে এবং এর জন্য একটি পৃথক সিঙ্ক স্ন্যাপশট ও কলকারীর অপ্ট-ইন প্রয়োজন হয়।
+[ellmos-stack](https://github.com/open201miles/201miles-stack) একটি স্ব-হোস্টেড গবেষণা স্ট্যাকে তার কিউরেটেড-মেমরি উপাদান হিসেবে USMC-কে অন্তর্ভুক্ত করে; এর ইনস্টলার একটি পিন করা Git কমিট থেকে USMC সংগ্রহ করে। এটি সেই স্ট্যাকের গঠনের বর্ণনা, USMC কর্তৃক প্রদত্ত কোনো ইনস্টলেশন বা চালুর নিশ্চয়তা নয়।
+[GARDENER](https://github.com/open201miles/gardener) USMC রেপ্লিকা স্ন্যাপশটের জন্য ঐচ্ছিক শুধুমাত্র-পঠনযোগ্য (read-only) সোর্স টেমপ্লেট সরবরাহ করে; এগুলো ডিফল্টভাবে নিষ্ক্রিয় থাকে এবং এর জন্য একটি পৃথক সিঙ্ক স্ন্যাপশট ও কলকারীর অপ্ট-ইন প্রয়োজন হয়।
 
 ## লাইসেন্স
 
