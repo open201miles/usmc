@@ -109,7 +109,7 @@ class TestMetadataContract(unittest.TestCase):
 
     def test_machine_readable_guide_has_current_source_references(self):
         text = (ROOT / "llms.txt").read_text(encoding="utf-8")
-        self.assertIn("https://github.com/ellmos-ai/usmc", text)
+        self.assertIn("https://github.com/open201miles/usmc", text)
         for name in WORLD_SET_READMES:
             self.assertIn(name, text)
         self.assertIn("SECURITY.md", text)
@@ -147,7 +147,7 @@ class TestMetadataContract(unittest.TestCase):
         text = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
         self.assertIn("## Deutsch", text)
         self.assertIn("## English", text)
-        self.assertIn("https://github.com/ellmos-ai/usmc/security/advisories/new", text)
+        self.assertIn("https://github.com/open201miles/usmc/security/advisories/new", text)
         self.assertIn("security@ellmos.ai", text)
 
     def test_project_version_and_changelog_release_history(self):
@@ -195,7 +195,7 @@ class TestMetadataContract(unittest.TestCase):
 
     def test_pep621_contributing_url(self):
         pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
-        self.assertIn('Contributing = "https://github.com/ellmos-ai/usmc/blob/main/CONTRIBUTING.md"', pyproject)
+        self.assertIn('Contributing = "https://github.com/open201miles/usmc/blob/main/CONTRIBUTING.md"', pyproject)
         self.assertIn(".pytest_tmp*", pyproject)
         self.assertIn(".nyc_output", pyproject)
 

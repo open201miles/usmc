@@ -68,7 +68,7 @@ representative at an online or offline event.
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement at
 [security@ellmos.ai](mailto:security@ellmos.ai) or privately via
-[GitHub Security Advisories](https://github.com/ellmos-ai/usmc/security/advisories/new).
+[GitHub Security Advisories](https://github.com/open201miles/usmc/security/advisories/new).
 All complaints will be reviewed and investigated promptly and fairly.
 
 ---
@@ -107,5 +107,5 @@ Beispiele für inakzeptables Verhalten:
 
 Fälle von missbräuchlichem, belästigendem oder anderweitig inakzeptablem Verhalten
 können vertraulich an [security@ellmos.ai](mailto:security@ellmos.ai) gemeldet werden
-oder über [GitHub Security Advisories](https://github.com/ellmos-ai/usmc/security/advisories/new).
+oder über [GitHub Security Advisories](https://github.com/open201miles/usmc/security/advisories/new).
 Alle Beschwerden werden umgehend und fair geprüft und untersucht.

@@ -1,6 +1,6 @@
 # USMC — United Shared Memory Client
 
-> Guía archivada corregida, fechada el 12-10-2026. Predecesor directo: el antiguo `README_es.md` extenso, ahora representado por la página breve [`../../README_es.md`](../../README_es.md) y esta guía detallada en `docs/archive/README.full.es.md`. La revisión fuente es el [commit `bf281f1`](https://github.com/ellmos-ai/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README_es.md); esta edición está corregida y no es una copia intacta.
+> Guía archivada corregida, fechada el 12-10-2026. Predecesor directo: el antiguo `README_es.md` extenso, ahora representado por la página breve [`../../README_es.md`](../../README_es.md) y esta guía detallada en `docs/archive/README.full.es.md`. La revisión fuente es el [commit `bf281f1`](https://github.com/open201miles/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README_es.md); esta edición está corregida y no es una copia intacta.
 
 [English](../../README.md) | [Deutsch](../../README_de.md) | [Español](../../README_es.md)
 
@@ -176,7 +176,7 @@ Estas notas describen el código revisado y los metadatos declarados, no cada de
 Desde el repositorio fuente, con Git y un entorno de empaquetado de Python:
 
 ```console
-python -m pip install "git+https://github.com/ellmos-ai/usmc.git"
+python -m pip install "git+https://github.com/open201miles/usmc.git"
 usmc --help
 ```
 
@@ -262,8 +262,8 @@ La ruta predeterminada se calcula con `Path.home()` como `~/.usmc/usmc_memory.db
 ## 15. Proyectos relacionados
 
 La relación fuente revisada para esta guía es el esquema de memoria compartida opcional con [BACH](https://github.com/ellmos-ai/bach), descrito por `usmc/memory_union.contract.json`. Es optativo y no significa que un proyecto instale o inicie el otro.
-[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) incluye USMC como componente de memoria curada en una pila de investigación autohospedada; su instalador obtiene USMC de un commit Git fijado. Esta relación describe la composición del stack; USMC no instala ni inicia ellmos-stack.
-[GARDENER](https://github.com/ellmos-ai/gardener) ofrece plantillas opcionales de solo lectura para instantáneas réplica de USMC; están desactivadas por defecto y requieren una instantánea creada por un mecanismo de sincronización separado y la activación del llamador.
+[ellmos-stack](https://github.com/open201miles/201miles-stack) incluye USMC como componente de memoria curada en una pila de investigación autohospedada; su instalador obtiene USMC de un commit Git fijado. Esta relación describe la composición del stack; USMC no instala ni inicia ellmos-stack.
+[GARDENER](https://github.com/open201miles/gardener) ofrece plantillas opcionales de solo lectura para instantáneas réplica de USMC; están desactivadas por defecto y requieren una instantánea creada por un mecanismo de sincronización separado y la activación del llamador.
 
 <a id="sec-16"></a>
 <a id="pruebas-y-verificacion"></a>

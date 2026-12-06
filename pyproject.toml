@@ -50,19 +50,19 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ellmos-ai/usmc"
-Repository = "https://github.com/ellmos-ai/usmc"
-Issues = "https://github.com/ellmos-ai/usmc/issues"
-Documentation = "https://github.com/ellmos-ai/usmc#readme"
-Changelog = "https://github.com/ellmos-ai/usmc/blob/main/CHANGELOG.md"
-Security = "https://github.com/ellmos-ai/usmc/blob/main/SECURITY.md"
+Homepage = "https://github.com/open201miles/usmc"
+Repository = "https://github.com/open201miles/usmc"
+Issues = "https://github.com/open201miles/usmc/issues"
+Documentation = "https://github.com/open201miles/usmc#readme"
+Changelog = "https://github.com/open201miles/usmc/blob/main/CHANGELOG.md"
+Security = "https://github.com/open201miles/usmc/blob/main/SECURITY.md"
 "Parent Organization" = "https://github.com/ellmos-ai"
 "Umbrella Ecosystem" = "https://github.com/open-bricks"
-Notice = "https://github.com/ellmos-ai/usmc/blob/main/NOTICE"
-"Third-Party Licenses" = "https://github.com/ellmos-ai/usmc/blob/main/THIRD_PARTY_LICENSES.md"
-"Third-Party Licenses (Text)" = "https://raw.githubusercontent.com/ellmos-ai/usmc/main/THIRD_PARTY_LICENSES.txt"
-"LLM Ready" = "https://github.com/ellmos-ai/usmc/blob/main/llms.txt"
-Contributing = "https://github.com/ellmos-ai/usmc/blob/main/CONTRIBUTING.md"
+Notice = "https://github.com/open201miles/usmc/blob/main/NOTICE"
+"Third-Party Licenses" = "https://github.com/open201miles/usmc/blob/main/THIRD_PARTY_LICENSES.md"
+"Third-Party Licenses (Text)" = "https://raw.githubusercontent.com/open201miles/usmc/main/THIRD_PARTY_LICENSES.txt"
+"LLM Ready" = "https://github.com/open201miles/usmc/blob/main/llms.txt"
+Contributing = "https://github.com/open201miles/usmc/blob/main/CONTRIBUTING.md"
 
 [project.optional-dependencies]
 test = [

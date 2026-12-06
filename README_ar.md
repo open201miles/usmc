@@ -2,7 +2,7 @@
 
 # USMC — United Shared Memory Client
 
-[![CI](https://github.com/ellmos-ai/usmc/actions/workflows/ci.yml/badge.svg)](https://github.com/ellmos-ai/usmc/actions/workflows/ci.yml)
+[![CI](https://github.com/open201miles/usmc/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/usmc/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/Tests-188%20passed%20%7C%20100%25-brightgreen.svg)](#install-and-try)
 [![Dependabot](https://img.shields.io/badge/Dependabot-active-brightgreen.svg)](.github/dependabot.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -13,7 +13,7 @@
 **اللغات:** [English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [العربية](README_ar.md) · [हिन्दी](README_hi.md) · [বাংলা](README_bn.md)
 
 <!-- lang-only: en,fr,pt,ru,zh,ja,ar,hi,bn -->
-> تحلّ نقطة الدخول الموجزة هذه محل ملف `README.md` الطويل السابق من [الالتزام المصدري `bf281f1`](https://github.com/ellmos-ai/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README.md). تتوفر النسخة الأرشيفية المصحَّحة الآن في [docs/archive/README.full.en.md](docs/archive/README.full.en.md) (بالإنجليزية)، بينما يحفظ الالتزام المرتبط المراجعة المصدرية الأصلية.
+> تحلّ نقطة الدخول الموجزة هذه محل ملف `README.md` الطويل السابق من [الالتزام المصدري `bf281f1`](https://github.com/open201miles/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README.md). تتوفر النسخة الأرشيفية المصحَّحة الآن في [docs/archive/README.full.en.md](docs/archive/README.full.en.md) (بالإنجليزية)، بينما يحفظ الالتزام المرتبط المراجعة المصدرية الأصلية.
 <!-- /lang-only -->
 
 USMC هي حزمة Python وأداة CLI تخزّن الحقائق والدروس المستفادة وملاحظات العمل وتسليمات الجلسات في SQLite. قائمة التبعيات المباشرة المُعلَنة وقت التشغيل فارغة؛ ويلزم توفّر Python 3.10 أو أحدث.
@@ -50,7 +50,7 @@ graph LR
 ثبّت من مصدر Git (يتطلب ذلك أدوات تحزيم Git/Python ووصولًا إلى الشبكة):
 
 ```console
-python -m pip install "git+https://github.com/ellmos-ai/usmc.git"
+python -m pip install "git+https://github.com/open201miles/usmc.git"
 usmc --help
 usmc status
 ```
@@ -78,8 +78,8 @@ print(client.generate_context())
 ## المشاريع ذات الصلة
 
 يمكن لـ [BACH](https://github.com/ellmos-ai/bach) استخدام مخطط الذاكرة المشتركة الاختياري المعرَّف بواسطة ملف `memory_union.contract.json` الخاص بـ USMC؛ راجع تفاصيل الترحيل والتفعيل الاختياري في الدليل الكامل. يصف هذا علاقة مخطط فقط، وليس تثبيتًا تلقائيًا أو حدًا أمنيًا.
-يدمج [ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) أداة USMC بصفتها مكون الذاكرة المنسّقة في حزمة أبحاث مستضافة ذاتيًا؛ ويجلب مثبّت الحزمة أداة USMC من التزام Git مثبّت. يصف هذا تكوين الحزمة تلك، وليس ضمان تثبيت أو تشغيل تقدّمه USMC.
-يوفّر [GARDENER](https://github.com/ellmos-ai/gardener) قوالب مصادر اختيارية للقراءة فقط للقطات النسخ المتماثل الخاصة بـ USMC؛ وهي معطّلة افتراضيًا وتتطلب لقطة مزامنة منفصلة وتفعيلًا صريحًا من المستدعي.
+يدمج [ellmos-stack](https://github.com/open201miles/201miles-stack) أداة USMC بصفتها مكون الذاكرة المنسّقة في حزمة أبحاث مستضافة ذاتيًا؛ ويجلب مثبّت الحزمة أداة USMC من التزام Git مثبّت. يصف هذا تكوين الحزمة تلك، وليس ضمان تثبيت أو تشغيل تقدّمه USMC.
+يوفّر [GARDENER](https://github.com/open201miles/gardener) قوالب مصادر اختيارية للقراءة فقط للقطات النسخ المتماثل الخاصة بـ USMC؛ وهي معطّلة افتراضيًا وتتطلب لقطة مزامنة منفصلة وتفعيلًا صريحًا من المستدعي.
 
 ## الترخيص
 
