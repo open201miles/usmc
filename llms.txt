@@ -5,7 +5,7 @@
 - Last-checked: 2026-11-24
 - Review date: 2026-11-24
 - Source revision reviewed: `ccadef8ae14d2c24e25c99cc7aec48a21e84e040`
-- Repository: https://github.com/ellmos-ai/usmc
+- Repository: https://github.com/open201miles/usmc
 - Package version declared by this source: `0.3.0`
 - Python requirement: `>=3.10`
 - Verified test baseline: `194 passed` (`pytest -ra -v --strict-markers`)
@@ -28,7 +28,7 @@ USMC is a Python package and CLI that stores facts, lessons, working notes, and 
 ## Install and CLI
 
 ```console
-python -m pip install "git+https://github.com/ellmos-ai/usmc.git"
+python -m pip install "git+https://github.com/open201miles/usmc.git"
 usmc --help
 usmc status
 ```
@@ -38,26 +38,26 @@ Installing from Git requires network access. For development in a source checkou
 ## Related projects
 
 [BACH](https://github.com/ellmos-ai/bach) can use the optional shared-memory schema described in `usmc/memory_union.contract.json`. This is a schema relationship; it does not imply automatic installation or launch.
-[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) composes USMC as its curated-memory component in a self-hosted research stack; its installer fetches USMC from a pinned Git commit.
-[GARDENER](https://github.com/ellmos-ai/gardener) provides optional read-only templates for USMC replica snapshots; they are disabled by default and require a separate sync snapshot and caller opt-in.
+[ellmos-stack](https://github.com/open201miles/201miles-stack) composes USMC as its curated-memory component in a self-hosted research stack; its installer fetches USMC from a pinned Git commit.
+[GARDENER](https://github.com/open201miles/gardener) provides optional read-only templates for USMC replica snapshots; they are disabled by default and require a separate sync snapshot and caller opt-in.
 
 ## References
 
-- English guide: https://github.com/ellmos-ai/usmc/blob/main/README.md
-- German guide: https://github.com/ellmos-ai/usmc/blob/main/README_de.md
-- Spanish guide: https://github.com/ellmos-ai/usmc/blob/main/README_es.md
-- French guide: https://github.com/ellmos-ai/usmc/blob/main/README_fr.md
-- Portuguese guide: https://github.com/ellmos-ai/usmc/blob/main/README_pt.md
-- Russian guide: https://github.com/ellmos-ai/usmc/blob/main/README_ru.md
-- Simplified Chinese guide: https://github.com/ellmos-ai/usmc/blob/main/README_zh.md
-- Japanese guide: https://github.com/ellmos-ai/usmc/blob/main/README_ja.md
-- Arabic guide: https://github.com/ellmos-ai/usmc/blob/main/README_ar.md
-- Hindi guide: https://github.com/ellmos-ai/usmc/blob/main/README_hi.md
-- Bengali guide: https://github.com/ellmos-ai/usmc/blob/main/README_bn.md
-- Corrected detailed guides: https://github.com/ellmos-ai/usmc/tree/main/docs/archive
-- Code of Conduct: https://github.com/ellmos-ai/usmc/blob/main/CODE_OF_CONDUCT.md
-- Security and data handling: https://github.com/ellmos-ai/usmc/blob/main/SECURITY.md
-- Contributing and tests: https://github.com/ellmos-ai/usmc/blob/main/CONTRIBUTING.md
-- Project license: https://github.com/ellmos-ai/usmc/blob/main/LICENSE
-- Third-party license inventory: https://github.com/ellmos-ai/usmc/blob/main/THIRD_PARTY_LICENSES.md
-- Changelog: https://github.com/ellmos-ai/usmc/blob/main/CHANGELOG.md
+- English guide: https://github.com/open201miles/usmc/blob/main/README.md
+- German guide: https://github.com/open201miles/usmc/blob/main/README_de.md
+- Spanish guide: https://github.com/open201miles/usmc/blob/main/README_es.md
+- French guide: https://github.com/open201miles/usmc/blob/main/README_fr.md
+- Portuguese guide: https://github.com/open201miles/usmc/blob/main/README_pt.md
+- Russian guide: https://github.com/open201miles/usmc/blob/main/README_ru.md
+- Simplified Chinese guide: https://github.com/open201miles/usmc/blob/main/README_zh.md
+- Japanese guide: https://github.com/open201miles/usmc/blob/main/README_ja.md
+- Arabic guide: https://github.com/open201miles/usmc/blob/main/README_ar.md
+- Hindi guide: https://github.com/open201miles/usmc/blob/main/README_hi.md
+- Bengali guide: https://github.com/open201miles/usmc/blob/main/README_bn.md
+- Corrected detailed guides: https://github.com/open201miles/usmc/tree/main/docs/archive
+- Code of Conduct: https://github.com/open201miles/usmc/blob/main/CODE_OF_CONDUCT.md
+- Security and data handling: https://github.com/open201miles/usmc/blob/main/SECURITY.md
+- Contributing and tests: https://github.com/open201miles/usmc/blob/main/CONTRIBUTING.md
+- Project license: https://github.com/open201miles/usmc/blob/main/LICENSE
+- Third-party license inventory: https://github.com/open201miles/usmc/blob/main/THIRD_PARTY_LICENSES.md
+- Changelog: https://github.com/open201miles/usmc/blob/main/CHANGELOG.md

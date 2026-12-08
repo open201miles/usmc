@@ -2,7 +2,7 @@
 
 # USMC — United Shared Memory Client
 
-[![CI](https://github.com/ellmos-ai/usmc/actions/workflows/ci.yml/badge.svg)](https://github.com/ellmos-ai/usmc/actions/workflows/ci.yml)
+[![CI](https://github.com/open201miles/usmc/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/usmc/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/Tests-194%20passed%20%7C%20100%25-brightgreen.svg)](#install-and-try)
 [![Dependabot](https://img.shields.io/badge/Dependabot-active-brightgreen.svg)](.github/dependabot.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -13,7 +13,7 @@
 **语言：** [English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [العربية](README_ar.md) · [हिन्दी](README_hi.md) · [বাংলা](README_bn.md)
 
 <!-- lang-only: en,fr,pt,ru,zh,ja,ar,hi,bn -->
-> 本精简入口文档取代了来自[源提交 `bf281f1`](https://github.com/ellmos-ai/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README.md) 的旧版长篇 `README.md`。其经过修订的归档版本现位于 [docs/archive/README.full.en.md](docs/archive/README.full.en.md)（英文）；所链接的提交保留了原始修订版本。
+> 本精简入口文档取代了来自[源提交 `bf281f1`](https://github.com/open201miles/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README.md) 的旧版长篇 `README.md`。其经过修订的归档版本现位于 [docs/archive/README.full.en.md](docs/archive/README.full.en.md)（英文）；所链接的提交保留了原始修订版本。
 <!-- /lang-only -->
 
 USMC 是一个 Python 包和命令行工具（CLI），用于在 SQLite 中存储事实、经验教训、工作笔记和会话交接记录。其声明的直接运行时依赖列表为空；需要 Python 3.10 或更高版本。
@@ -50,7 +50,7 @@ graph LR
 从 Git 源码安装（需要 Git/Python 打包工具及网络访问权限）：
 
 ```console
-python -m pip install "git+https://github.com/ellmos-ai/usmc.git"
+python -m pip install "git+https://github.com/open201miles/usmc.git"
 usmc --help
 usmc status
 usmc setup --dry-run
@@ -79,8 +79,8 @@ print(client.generate_context())
 ## 相关项目
 
 [BACH](https://github.com/ellmos-ai/bach) 可以使用 USMC 的 `memory_union.contract.json` 所定义的可选共享内存模式；迁移与启用详情请参阅完整指南。这描述的是一种模式（Schema）关系，而非自动安装或安全边界。
-[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) 将 USMC 作为其精选记忆组件集成到自托管研究技术栈中；其安装程序会从固定的 Git 提交拉取 USMC。这描述的是该技术栈的组合方式，而非 USMC 提供的安装或启动保证。
-[GARDENER](https://github.com/ellmos-ai/gardener) 为 USMC 副本快照提供可选的只读源模板；这些模板默认处于禁用状态，需要单独的同步快照以及调用方的显式启用。
+[ellmos-stack](https://github.com/open201miles/201miles-stack) 将 USMC 作为其精选记忆组件集成到自托管研究技术栈中；其安装程序会从固定的 Git 提交拉取 USMC。这描述的是该技术栈的组合方式，而非 USMC 提供的安装或启动保证。
+[GARDENER](https://github.com/open201miles/gardener) 为 USMC 副本快照提供可选的只读源模板；这些模板默认处于禁用状态，需要单独的同步快照以及调用方的显式启用。
 
 ## 许可证
 

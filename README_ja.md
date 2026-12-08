@@ -2,7 +2,7 @@
 
 # USMC — United Shared Memory Client
 
-[![CI](https://github.com/ellmos-ai/usmc/actions/workflows/ci.yml/badge.svg)](https://github.com/ellmos-ai/usmc/actions/workflows/ci.yml)
+[![CI](https://github.com/open201miles/usmc/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/usmc/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/Tests-194%20passed%20%7C%20100%25-brightgreen.svg)](#install-and-try)
 [![Dependabot](https://img.shields.io/badge/Dependabot-active-brightgreen.svg)](.github/dependabot.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -13,7 +13,7 @@
 **言語:** [English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [العربية](README_ar.md) · [हिन्दी](README_hi.md) · [বাংলা](README_bn.md)
 
 <!-- lang-only: en,fr,pt,ru,zh,ja,ar,hi,bn -->
-> この簡潔なエントリーポイントは、[ソースコミット `bf281f1`](https://github.com/ellmos-ai/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README.md) にあった従来の長い `README.md` を置き換えるものです。修正済みのアーカイブ版は [docs/archive/README.full.en.md](docs/archive/README.full.en.md)（英語）にあり、リンク先のコミットには元のソースリビジョンが保持されています。
+> この簡潔なエントリーポイントは、[ソースコミット `bf281f1`](https://github.com/open201miles/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README.md) にあった従来の長い `README.md` を置き換えるものです。修正済みのアーカイブ版は [docs/archive/README.full.en.md](docs/archive/README.full.en.md)（英語）にあり、リンク先のコミットには元のソースリビジョンが保持されています。
 <!-- /lang-only -->
 
 USMC は、事実（facts）、教訓（lessons）、作業メモ（working notes）、およびセッション引き継ぎ（session handoffs）を SQLite に保存する Python パッケージおよび CLI です。宣言されている直接のランタイム依存関係リストは空であり、Python 3.10 以降が必要です。
@@ -50,7 +50,7 @@ graph LR
 Git ソースからインストールします（これには Git／Python パッケージングツールおよびネットワークアクセスが必要です）：
 
 ```console
-python -m pip install "git+https://github.com/ellmos-ai/usmc.git"
+python -m pip install "git+https://github.com/open201miles/usmc.git"
 usmc --help
 usmc status
 usmc setup --dry-run
@@ -79,8 +79,8 @@ print(client.generate_context())
 ## 関連プロジェクト
 
 [BACH](https://github.com/ellmos-ai/bach) は、USMC の `memory_union.contract.json` で定義されたオプションの共有メモリスキーマを利用できます。移行およびオプトインの詳細については完全ガイドを参照してください。これはスキーマ上の関係を示すものであり、自動インストールやセキュリティ境界を意味するものではありません。
-[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) は、セルフホスト型リサーチスタックにおけるキュレーション済みメモリコンポーネントとして USMC を組み込んでおり、そのインストーラーは固定された Git コミットから USMC を取得します。これはスタックの構成を示すものであり、USMC が提供するインストールまたは起動保証ではありません。
-[GARDENER](https://github.com/ellmos-ai/gardener) は、USMC レプリカスナップショット用のオプションの読み取り専用ソーステンプレートを提供します。これらはデフォルトで無効になっており、別途同期スナップショットとユーザーによるオプトインが必要です。
+[ellmos-stack](https://github.com/open201miles/201miles-stack) は、セルフホスト型リサーチスタックにおけるキュレーション済みメモリコンポーネントとして USMC を組み込んでおり、そのインストーラーは固定された Git コミットから USMC を取得します。これはスタックの構成を示すものであり、USMC が提供するインストールまたは起動保証ではありません。
+[GARDENER](https://github.com/open201miles/gardener) は、USMC レプリカスナップショット用のオプションの読み取り専用ソーステンプレートを提供します。これらはデフォルトで無効になっており、別途同期スナップショットとユーザーによるオプトインが必要です。
 
 ## ライセンス
 

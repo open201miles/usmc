@@ -2,7 +2,7 @@
 
 # USMC — United Shared Memory Client
 
-[![CI](https://github.com/ellmos-ai/usmc/actions/workflows/ci.yml/badge.svg)](https://github.com/ellmos-ai/usmc/actions/workflows/ci.yml)
+[![CI](https://github.com/open201miles/usmc/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/usmc/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/Tests-194%20passed%20%7C%20100%25-brightgreen.svg)](#install-and-try)
 [![Dependabot](https://img.shields.io/badge/Dependabot-active-brightgreen.svg)](.github/dependabot.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -13,7 +13,7 @@
 **Idiomas:** [English](README.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [العربية](README_ar.md) · [हिन्दी](README_hi.md) · [বাংলা](README_bn.md)
 
 <!-- lang-only: en,fr,pt,ru,zh,ja,ar,hi,bn -->
-> Este ponto de entrada conciso substitui o antigo `README.md` extenso do [commit fonte `bf281f1`](https://github.com/ellmos-ai/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README.md). Sua edição arquivada corrigida está agora em [docs/archive/README.full.en.md](docs/archive/README.full.en.md) (em inglês); o commit vinculado preserva a revisão original da fonte.
+> Este ponto de entrada conciso substitui o antigo `README.md` extenso do [commit fonte `bf281f1`](https://github.com/open201miles/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README.md). Sua edição arquivada corrigida está agora em [docs/archive/README.full.en.md](docs/archive/README.full.en.md) (em inglês); o commit vinculado preserva a revisão original da fonte.
 <!-- /lang-only -->
 
 USMC é um pacote Python e uma CLI que armazena fatos, lições aprendidas, notas de trabalho e passagens de sessão no SQLite. A lista declarada de dependências diretas de tempo de execução está vazia; é necessário Python 3.10 ou superior.
@@ -50,7 +50,7 @@ O código-fonte revisado do pacote não contém nenhum cliente HTTP direto. A in
 Instale a partir da fonte Git (requer ferramentas de empacotamento Git/Python e acesso à rede):
 
 ```console
-python -m pip install "git+https://github.com/ellmos-ai/usmc.git"
+python -m pip install "git+https://github.com/open201miles/usmc.git"
 usmc --help
 usmc status
 usmc setup --dry-run
@@ -79,8 +79,8 @@ print(client.generate_context())
 ## Projetos relacionados
 
 [BACH](https://github.com/ellmos-ai/bach) pode usar o esquema opcional de memória compartilhada definido por `memory_union.contract.json` do USMC; consulte os detalhes de migração e ativação no guia completo. Isso descreve uma relação de esquema, não uma instalação automática ou um limite de segurança.
-[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) compõe o USMC como seu componente de memória curada em uma pilha de pesquisa auto-hospedada; seu instalador obtém o USMC a partir de um commit Git fixado. Isso descreve a composição dessa pilha, não uma garantia de instalação ou inicialização fornecida pelo USMC.
-[GARDENER](https://github.com/ellmos-ai/gardener) oferece modelos de origem opcionais somente leitura para instantâneos de réplica do USMC; eles são desativados por padrão e exigem um instantâneo de sincronização separado além da ativação explícita pelo chamador.
+[ellmos-stack](https://github.com/open201miles/201miles-stack) compõe o USMC como seu componente de memória curada em uma pilha de pesquisa auto-hospedada; seu instalador obtém o USMC a partir de um commit Git fixado. Isso descreve a composição dessa pilha, não uma garantia de instalação ou inicialização fornecida pelo USMC.
+[GARDENER](https://github.com/open201miles/gardener) oferece modelos de origem opcionais somente leitura para instantâneos de réplica do USMC; eles são desativados por padrão e exigem um instantâneo de sincronização separado além da ativação explícita pelo chamador.
 
 ## Licença
 

@@ -109,7 +109,7 @@ class TestMetadataContract(unittest.TestCase):
 
     def test_machine_readable_guide_has_current_source_references(self):
         text = (ROOT / "llms.txt").read_text(encoding="utf-8")
-        self.assertIn("https://github.com/ellmos-ai/usmc", text)
+        self.assertIn("https://github.com/open201miles/usmc", text)
         for name in WORLD_SET_READMES:
             self.assertIn(name, text)
         self.assertIn("SECURITY.md", text)
@@ -151,6 +151,7 @@ class TestMetadataContract(unittest.TestCase):
         self.assertIn("deaktiviert", text)
         self.assertIn("disabled", text)
         self.assertNotIn("https://github.com/ellmos-ai/usmc/security/advisories/new", text)
+        self.assertNotIn("https://github.com/open201miles/usmc/security/advisories/new", text)
         self.assertNotIn("security@ellmos.ai", text)
 
     def test_project_version_and_changelog_release_history(self):
@@ -175,7 +176,7 @@ class TestMetadataContract(unittest.TestCase):
         self.assertEqual(project.get("dependencies", []), [])
         self.assertEqual(project["scripts"]["usmc"], "usmc.cli:main")
         self.assertEqual(metadata["build-system"]["build-backend"], "setuptools.build_meta")
-        self.assertIn("setuptools>=77", metadata["build-system"]["requires"])
+        self.assertIn("setuptools>=77.0.3", metadata["build-system"]["requires"])
         self.assertIn("pytest>=7.0", project["optional-dependencies"]["test"])
         self.assertIn("ruff>=0.1.0", project["optional-dependencies"]["test"])
         self.assertIn("tomli>=2.0; python_version < '3.11'", project["optional-dependencies"]["test"])
@@ -198,7 +199,7 @@ class TestMetadataContract(unittest.TestCase):
 
     def test_pep621_contributing_url(self):
         pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
-        self.assertIn('Contributing = "https://github.com/ellmos-ai/usmc/blob/main/CONTRIBUTING.md"', pyproject)
+        self.assertIn('Contributing = "https://github.com/open201miles/usmc/blob/main/CONTRIBUTING.md"', pyproject)
         self.assertIn(".pytest_tmp*", pyproject)
         self.assertIn(".nyc_output", pyproject)
 
@@ -260,6 +261,7 @@ class TestMetadataContract(unittest.TestCase):
         self.assertIn("SECURITY.md", coc_text)
         self.assertNotIn("security@ellmos.ai", coc_text)
         self.assertNotIn("https://github.com/ellmos-ai/usmc/security/advisories/new", coc_text)
+        self.assertNotIn("https://github.com/open201miles/usmc/security/advisories/new", coc_text)
         for name in WORLD_SET_READMES:
             text = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn("CODE_OF_CONDUCT.md", text, f"{name} must link CODE_OF_CONDUCT.md")
@@ -314,6 +316,7 @@ class TestMetadataContract(unittest.TestCase):
             with self.subTest(file=name):
                 self.assertIn("@lukisch", text)
                 self.assertNotIn("https://github.com/ellmos-ai/usmc/security/advisories/new", text)
+                self.assertNotIn("https://github.com/open201miles/usmc/security/advisories/new", text)
                 self.assertNotIn("security@ellmos.ai", text)
 
     def test_pytest_norecursedirs_and_strict_markers(self):

@@ -1,6 +1,6 @@
 # USMC — United Shared Memory Client
 
-> Corrected archival guide dated 2026-10-12. Direct predecessor: the former long `README.md`, now represented by the concise entry point [`../../README.md`](../../README.md) and this detailed guide at `docs/archive/README.full.en.md`. The source revision is [commit `bf281f1`](https://github.com/ellmos-ai/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README.md); this is a corrected archival edition, not an unchanged copy.
+> Corrected archival guide dated 2026-10-12. Direct predecessor: the former long `README.md`, now represented by the concise entry point [`../../README.md`](../../README.md) and this detailed guide at `docs/archive/README.full.en.md`. The source revision is [commit `bf281f1`](https://github.com/open201miles/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README.md); this is a corrected archival edition, not an unchanged copy.
 
 [English](../../README.md) | [Deutsch](../../README_de.md) | [Español](../../README_es.md)
 
@@ -176,7 +176,7 @@ These statements describe the reviewed source and declared metadata, not every d
 From the source repository, with Git and a Python packaging environment available:
 
 ```console
-python -m pip install "git+https://github.com/ellmos-ai/usmc.git"
+python -m pip install "git+https://github.com/open201miles/usmc.git"
 usmc --help
 ```
 
@@ -262,8 +262,8 @@ The optional `USMC_MEMORY_UNION=1` path enables the shared-schema migration. The
 ## 15. Related projects
 
 The source relationship reviewed for this guide is the optional shared-memory schema with [BACH](https://github.com/ellmos-ai/bach), represented by `usmc/memory_union.contract.json`. It is opt-in and does not imply that either project installs or launches the other.
-[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) composes USMC as its curated-memory component in a self-hosted research stack; its installer fetches USMC from a pinned Git commit. This describes that stack composition, not an installation or launch guarantee provided by USMC.
-[GARDENER](https://github.com/ellmos-ai/gardener) offers optional read-only source templates for USMC replica snapshots; they are disabled by default and require a separate sync snapshot plus caller opt-in.
+[ellmos-stack](https://github.com/open201miles/201miles-stack) composes USMC as its curated-memory component in a self-hosted research stack; its installer fetches USMC from a pinned Git commit. This describes that stack composition, not an installation or launch guarantee provided by USMC.
+[GARDENER](https://github.com/open201miles/gardener) offers optional read-only source templates for USMC replica snapshots; they are disabled by default and require a separate sync snapshot plus caller opt-in.
 
 <a id="sec-16"></a>
 <a id="testing--quality-gates"></a>

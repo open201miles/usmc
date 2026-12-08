@@ -1,6 +1,6 @@
 # USMC — United Shared Memory Client
 
-> Korrigierte Archivfassung vom 12.10.2026. Direkter Vorgänger: die frühere lange `README_de.md`, die nun durch den kompakten Einstieg [`../../README_de.md`](../../README_de.md) und diesen ausführlichen Leitfaden unter `docs/archive/README.full.de.md` repräsentiert wird. Die Quellfassung ist [Commit `bf281f1`](https://github.com/ellmos-ai/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README_de.md); diese Fassung ist korrigiert und keine unveränderte Kopie.
+> Korrigierte Archivfassung vom 12.10.2026. Direkter Vorgänger: die frühere lange `README_de.md`, die nun durch den kompakten Einstieg [`../../README_de.md`](../../README_de.md) und diesen ausführlichen Leitfaden unter `docs/archive/README.full.de.md` repräsentiert wird. Die Quellfassung ist [Commit `bf281f1`](https://github.com/open201miles/usmc/blob/bf281f1d68e9e6af44db9d12588a000fac531a61/README_de.md); diese Fassung ist korrigiert und keine unveränderte Kopie.
 
 [English](../../README.md) | [Deutsch](../../README_de.md) | [Español](../../README_es.md)
 
@@ -176,7 +176,7 @@ Die Angaben beschreiben den geprüften Quellstand und die deklarierten Metadaten
 Aus dem Quellrepository mit Git und einer Python-Paketumgebung:
 
 ```console
-python -m pip install "git+https://github.com/ellmos-ai/usmc.git"
+python -m pip install "git+https://github.com/open201miles/usmc.git"
 usmc --help
 ```
 
@@ -261,8 +261,8 @@ Der Standardpfad wird mit `Path.home()` als `~/.usmc/usmc_memory.db` gebildet. `
 ## 15. Verwandte Projekte
 
 Die hier geprüfte Quellbeziehung ist das optionale gemeinsame Speicherschema mit [BACH](https://github.com/ellmos-ai/bach), beschrieben durch `usmc/memory_union.contract.json`. Es ist optional und bedeutet nicht, dass eines der Projekte das andere installiert oder startet.
-[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) bindet USMC als kuratierte Gedächtniskomponente in einen selbst gehosteten Forschungs-Stack ein; das Stack-Installationsskript bezieht USMC von einem festgelegten Git-Commit. Das beschreibt die Zusammenstellung des Stacks, nicht eine Installation oder einen Start durch USMC.
-[GARDENER](https://github.com/ellmos-ai/gardener) stellt optionale, schreibgeschützte Quellvorlagen für USMC-Replikat-Snapshots bereit. Sie sind standardmäßig deaktiviert und benötigen einen separaten Sync-Snapshot sowie die Aktivierung durch den Aufrufer.
+[ellmos-stack](https://github.com/open201miles/201miles-stack) bindet USMC als kuratierte Gedächtniskomponente in einen selbst gehosteten Forschungs-Stack ein; das Stack-Installationsskript bezieht USMC von einem festgelegten Git-Commit. Das beschreibt die Zusammenstellung des Stacks, nicht eine Installation oder einen Start durch USMC.
+[GARDENER](https://github.com/open201miles/gardener) stellt optionale, schreibgeschützte Quellvorlagen für USMC-Replikat-Snapshots bereit. Sie sind standardmäßig deaktiviert und benötigen einen separaten Sync-Snapshot sowie die Aktivierung durch den Aufrufer.
 
 <a id="sec-16"></a>
 <a id="testen--qualitaetstore"></a>

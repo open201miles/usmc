@@ -33,8 +33,8 @@ source review does not audit the host, Python distribution, build tools, or
 calling processes.
 
 LICENSE REFERENCES
-Project license: https://github.com/ellmos-ai/usmc/blob/main/LICENSE
-Project attribution: https://github.com/ellmos-ai/usmc/blob/main/NOTICE
+Project license: https://github.com/open201miles/usmc/blob/main/LICENSE
+Project attribution: https://github.com/open201miles/usmc/blob/main/NOTICE
 Python license information: https://docs.python.org/3/license.html
 setuptools: https://github.com/pypa/setuptools
 pytest: https://github.com/pytest-dev/pytest

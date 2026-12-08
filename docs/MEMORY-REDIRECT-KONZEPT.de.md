@@ -1,10 +1,10 @@
 # Konzept: Memory-Ablagen der Agenten auf USMC umleiten (Entscheidungsvorlage)
 
 > Status: Entwurf zur Entscheidung, nichts davon ist umgesetzt. Es wurden keine Memory-Dateien verschoben oder importiert.
-> Auslöser: Nutzerwunsch vom 2026-11-13, Ticket T-20261113-611040941 („USMC soll bei der Installation die Memory-Ablagen der Agenten auf USMC umleiten, zumindest bei anderen Nutzern“).
-> Herkunft der Belege: **Ist-Stand Host A (Laptop) 2026-11-13** (aus dem Ticket übernommen, hier nicht nachgemessen) und **Messung Host B (Workstation) 2026-11-14** (lokale Messung, nur lesend). Was nicht gemessen wurde, steht ausdrücklich als „nicht gemessen“.
+> Auslöser: Nutzerwunsch vom 2026-11-13 („USMC soll bei der Installation die Memory-Ablagen der Agenten auf USMC umleiten, zumindest bei anderen Nutzern“).
+> Herkunft der Belege: **Ist-Stand Host A 2026-11-13** (aus den Projektnotizen übernommen, hier nicht nachgemessen) und **Messung Host B 2026-11-14** (lokale Messung, nur lesend). Was nicht gemessen wurde, steht ausdrücklich als „nicht gemessen“.
 
-## 1. Ausgangslage im USMC-Modul (WS-Messung, Stand `origin/main` 7fc26e8)
+## 1. Ausgangslage im USMC-Modul (Stand `origin/main` 7fc26e8)
 
 - **Kein Installer-Hook.** `pip install` legt nur den Einstiegspunkt `usmc = usmc.cli:main` an (`pyproject.toml`, `[project.scripts]`). Es gibt keinen Post-Install-Schritt, kein Agenten-Discovery und keinen Import- oder Umleitungspfad im Paket.
 - **CLI-Befehle** (`usmc/cli.py`): `status`, `fact`, `facts`, `note`, `working`, `clear`, `lesson`, `lessons`, `feedback`, `review`, `policy`, `deliver`, `context`, `start`, `end`, `changes`. Ein Befehl für Import oder Konfiguration der Agenten fehlt.
@@ -21,9 +21,9 @@
 |---|---|---|
 | Claude Code | `~/.claude/projects/<projekt-slug>/memory/` je Projekt-Silo. Host B: 56 Dateien im Home-Silo `<home-slug>`, 16 im Workspace-Silo, dazu mehrere kleine Silos (0 bis 7 Dateien). `autoMemoryEnabled: true`, **kein** `autoMemoryDirectory` gesetzt. | MEMORY.md plus gut 130 Dateien unter `~/.claude/projects/<home-slug>/memory`; MEMORY.md vollständig nur in Home-Sitzungen. |
 | Codex | `~/.codex/memories/` (8 Einträge: `MEMORY.md`, `memory_summary.md`, `automation_memory_proxy_…md`, Unterordner `automations/`, `extensions/`). Hooks: `~/.codex/hooks.json` mit MemoryHooker (SessionStart, UserPromptSubmit). MemoryHooker-Config `~/.codex/memoryhooker.toml`: `backend.order = ["gardener", "files"]`, **USMC steht dort nicht in der Kette**. | `~/.codex/memories/`; Treffer vom MemoryHooker nur bei SessionStart. |
-| Gemini/agy | `~/.gemini/memory.md` (29 Zeilen), `memory.txt` (31), `MEMORY.md` (29), `memory.json`, `memory/` (1 Datei), `AUTOMATIONS-MEMORY.md`, `automations_memory.json`, `antigravity_automation_memory.json`, `githubbot_automation_memory.json`. **Keine MemoryHooker-Hooks**: `~/.gemini/settings.json` enthält keinen `hooks`-Abschnitt. | Dieselben Dateinamen; im Hook-Register `.SYNC/hooks/adoption/laptop.json` keine MemoryHooker-Hooks. Die Annahme des Nutzers, Gemini habe solche Hooks, ist auf beiden Hosts nicht belegt; neuere Antigravity-Versionen nicht geprüft. |
+| Gemini/agy | `~/.gemini/memory.md` (29 Zeilen), `memory.txt` (31), `MEMORY.md` (29), `memory.json`, `memory/` (1 Datei), `AUTOMATIONS-MEMORY.md`, `automations_memory.json`, `antigravity_automation_memory.json`, `githubbot_automation_memory.json`. **Keine MemoryHooker-Hooks**: `~/.gemini/settings.json` enthält keinen `hooks`-Abschnitt. | Dieselben Dateinamen; im Hook-Register (`<sync-root>/hooks/adoption/<host>.json`) keine MemoryHooker-Hooks. Die Annahme des Nutzers, Gemini habe solche Hooks, ist auf beiden Hosts nicht belegt; neuere Antigravity-Versionen nicht geprüft. |
 | Kimi | Keine eigene Memory-Datei gefunden (`~/.kimi-code/` enthält `config.toml`, `hooks/`, `sessions/`, `session_index.jsonl`, `hook-state/`, kein `memory*`). `config.toml` verdrahtet MemoryHooker als `[[hooks]]`. | MemoryHooker-Backend `files` als drittes Kettenglied nach `usmc` und `gardener`. |
-| USMC selbst | `~/.usmc/usmc_memory.db` (kanonische DB). | Cross-Host-Abgleich über `sqlite-transit-sync` laut Recheck 2026-08-26 `CARRIER_GREEN / APPLICATION_CONTRACT_BLOCKED` (active=false; Ticket T-20260727-04). |
+| USMC selbst | `~/.usmc/usmc_memory.db` (kanonische DB). | Cross-Host-Abgleich über `sqlite-transit-sync` laut Recheck 2026-08-26 `CARRIER_GREEN / APPLICATION_CONTRACT_BLOCKED` (`active=false`). |
 
 Nicht gemessen: Inhalte und Duplikatquote der Bestände, Verhalten von Claude Code bei geändertem `autoMemoryDirectory` (nur aus Ticket als Option bekannt), tatsächliche USMC-Backend-Konfiguration von MemoryHooker auf Kimi/Claude auf Host B.
 
@@ -75,7 +75,7 @@ Nicht gemessen: Inhalte und Duplikatquote der Bestände, Verhalten von Claude Co
 - `pip install usmc` bleibt nebenwirkungsfrei (Paketregel „keine Import-Seiteneffekte“).
 - Neuer, getrennter Schritt `usmc setup` (interaktiv), der je gefundenen Agenten fragt: Bestand importieren? Schreibweg umleiten? Leseweg (MemoryHooker-Backend) aktivieren? Jede Antwort ist einzeln und widerrufbar; vor jeder Änderung Backup der betroffenen Konfiguration, danach Readback.
 - Für die eigene Instanz des Nutzers gilt dasselbe, aber ohne automatische Migration (siehe Nutzerfrage 1).
-- Mehrere Rechner: Ohne aktiven USMC-Abgleich (`sqlite-transit-sync`, Ticket T-20260727-04) meint „alle“ nur den lokalen Host. Das Konzept ist davon unabhängig lieferbar, die Aussage „alle Agenten auf allen Rechnern“ erst nach Aktivierung des Abgleichs.
+- Mehrere Rechner: Ohne aktiven USMC-Abgleich (`sqlite-transit-sync`) meint „alle“ nur den lokalen Host. Das Konzept ist davon unabhängig lieferbar, die Aussage „alle Agenten auf allen Rechnern“ erst nach Aktivierung des Abgleichs.
 
 ## 7. Risiken im Überblick
 
@@ -92,5 +92,5 @@ Nicht gemessen: Inhalte und Duplikatquote der Bestände, Verhalten von Claude Co
 3. Wer **führt** bei MEMORY.md und USMC: soll MEMORY.md nur noch Index und Zeiger sein?
 4. Darf der Import Claude-Silos, die als `private` markiert werden sollen, nach USMC ziehen, oder nur das Home-Silo?
 5. **Gemini:** Hook-Unterstützung zuerst klären, oder zunächst nur Zeiger in `GEMINI.md`?
-6. **Mehrere Rechner:** Soll das Konzept bis zum aktiven USMC-Abgleich (T-20260727-04) zurückgestellt oder lokal begonnen werden?
+6. **Mehrere Rechner:** Soll das Konzept bis zum aktiven USMC-Abgleich zurückgestellt oder lokal begonnen werden?
 7. Soll `usmc setup` ein Teil des USMC-Pakets werden (neue Funktion, Doku und Tests im Modul) oder ein separates Hilfsskript bleiben?
