@@ -148,10 +148,10 @@ class TestMetadataContract(unittest.TestCase):
         self.assertIn("## Deutsch", text)
         self.assertIn("## English", text)
         self.assertIn("@lukisch", text)
-        self.assertIn("deaktiviert", text)
-        self.assertIn("disabled", text)
+        self.assertNotIn("deaktiviert", text)
+        self.assertNotIn("disabled", text)
+        self.assertIn("https://github.com/open201miles/usmc/security/advisories/new", text)
         self.assertNotIn("https://github.com/ellmos-ai/usmc/security/advisories/new", text)
-        self.assertNotIn("https://github.com/open201miles/usmc/security/advisories/new", text)
         self.assertNotIn("security@ellmos.ai", text)
 
     def test_project_version_and_changelog_release_history(self):
@@ -260,8 +260,8 @@ class TestMetadataContract(unittest.TestCase):
         self.assertIn("@lukisch", coc_text)
         self.assertIn("SECURITY.md", coc_text)
         self.assertNotIn("security@ellmos.ai", coc_text)
+        self.assertIn("https://github.com/open201miles/usmc/security/advisories/new", coc_text)
         self.assertNotIn("https://github.com/ellmos-ai/usmc/security/advisories/new", coc_text)
-        self.assertNotIn("https://github.com/open201miles/usmc/security/advisories/new", coc_text)
         for name in WORLD_SET_READMES:
             text = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn("CODE_OF_CONDUCT.md", text, f"{name} must link CODE_OF_CONDUCT.md")
@@ -310,13 +310,13 @@ class TestMetadataContract(unittest.TestCase):
         assign_text = (ROOT / ".github" / "workflows" / "auto-assign.yml").read_text(encoding="utf-8")
         self.assertIn("repoData.owner?.type === 'User'", assign_text)
 
-    def test_pvr_disabled_reachable_channels_no_dead_advisory_or_email(self):
+    def test_pvr_preferred_with_issue_fallback_no_dead_advisory_or_email(self):
         for name in ["SECURITY.md", "CODE_OF_CONDUCT.md"]:
             text = (ROOT / name).read_text(encoding="utf-8")
             with self.subTest(file=name):
                 self.assertIn("@lukisch", text)
+                self.assertIn("https://github.com/open201miles/usmc/security/advisories/new", text)
                 self.assertNotIn("https://github.com/ellmos-ai/usmc/security/advisories/new", text)
-                self.assertNotIn("https://github.com/open201miles/usmc/security/advisories/new", text)
                 self.assertNotIn("security@ellmos.ai", text)
 
     def test_pytest_norecursedirs_and_strict_markers(self):
