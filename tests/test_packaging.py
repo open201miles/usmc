@@ -33,7 +33,7 @@ class TestPackagingContract(unittest.TestCase):
         if not tomllib:
             self.skipTest("tomllib not available")
         build_sys = self.pyproject.get("build-system", {})
-        self.assertIn("setuptools>=77", build_sys.get("requires", []))
+        self.assertIn("setuptools>=77.0.3", build_sys.get("requires", []))
         self.assertEqual(build_sys.get("build-backend"), "setuptools.build_meta")
 
     def test_project_metadata_and_version_parity(self):

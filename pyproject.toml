@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -11,7 +11,7 @@ license = "MIT"
 license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md", "THIRD_PARTY_LICENSES.txt"]
 requires-python = ">=3.10"
 authors = [
-    { name = "Lukas Geiger", email = "lukas@lukisch.dev" }
+    { name = "Lukas Geiger" }
 ]
 keywords = [
     "agent-framework",
@@ -87,8 +87,8 @@ version = { attr = "usmc.__version__" }
 minversion = "7.0"
 pythonpath = "."
 testpaths = ["tests"]
-norecursedirs = [".git", ".pytest_cache", ".pytest_temp", ".pytest_tmp*", ".hypothesis", ".turbo", ".nyc_output", ".tox", "__pycache__", "build", "dist"]
-addopts = "-ra -v"
+norecursedirs = [".*", "*.egg", ".git", ".pytest_cache", ".pytest_temp", ".pytest_tmp*", ".hypothesis", ".turbo", ".nyc_output", ".tox", "__pycache__", "build", "dist", "node_modules", "venv", ".venv"]
+addopts = "-ra -v --strict-markers"
 xfail_strict = true
 
 [tool.ruff]
