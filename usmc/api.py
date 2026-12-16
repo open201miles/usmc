@@ -63,6 +63,29 @@ def set_agent(agent_id: str) -> None:
     client.agent_id = agent_id
 
 
+def list_agent_memory(agent_id: str, memory_type: str) -> List[Dict]:
+    """Lists all stored entries of one type for the explicitly named agent.
+
+    ``memory_type`` is ``facts``, ``working``, or ``lessons``. Omitting
+    ``agent_id`` is an error; this operation never lists all agents implicitly.
+    """
+    return get_client().list_agent_memory(agent_id, memory_type)
+
+
+def delete_memory_entry(
+    agent_id: str, memory_type: str, entry_id: int
+) -> bool:
+    """Deletes one stable entry ID only if it belongs to the explicit agent."""
+    return get_client().delete_memory_entry(agent_id, memory_type, entry_id)
+
+
+def export_agent_memory(
+    agent_id: str, include_shared: bool = False
+) -> Dict:
+    """Exports one agent's entries; ``default`` entries require explicit opt-in."""
+    return get_client().export_agent_memory(agent_id, include_shared=include_shared)
+
+
 # ═══════════════════════════════════════════════════════════════════════════
 # Facts
 # ═══════════════════════════════════════════════════════════════════════════

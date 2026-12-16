@@ -3,6 +3,7 @@
 Tests fuer USMC High-Level API
 """
 
+import json
 import os
 import tempfile
 import unittest
@@ -113,6 +114,33 @@ class TestUSMCApi(unittest.TestCase):
 
         facts = api.facts()
         self.assertEqual(facts[0]['agent_id'], 'new_agent')
+
+    def test_agent_memory_api_requires_explicit_agent_and_exports(self):
+        api.fact("project", "owner", "test_api")
+        other = USMCClient(db_path=self.db_path, agent_id="other_agent")
+        other.add_fact("project", "owner", "other_agent")
+
+        own = api.list_agent_memory("test_api", "facts")
+        self.assertEqual(len(own), 1)
+        self.assertEqual(own[0]["agent_id"], "test_api")
+        with self.assertRaises(TypeError):
+            api.list_agent_memory(memory_type="facts")
+
+        exported = api.export_agent_memory("test_api")
+        self.assertNotIn("shared", exported)
+        self.assertEqual(exported["entries"]["facts"][0]["agent_id"], "test_api")
+        self.assertEqual(json.loads(json.dumps(exported)), exported)
+
+    def test_agent_memory_api_deletion_uses_configured_owner(self):
+        api.fact("project", "owned", "test_api")
+        own_id = api.list_agent_memory("test_api", "facts")[0]["id"]
+        default = USMCClient(db_path=self.db_path, agent_id="default")
+        default.add_fact("project", "shared", "shared value")
+        shared_id = default.list_agent_memory("default", "facts")[0]["id"]
+
+        self.assertFalse(api.delete_memory_entry("test_api", "facts", shared_id))
+        self.assertEqual(len(default.list_agent_memory("default", "facts")), 1)
+        self.assertTrue(api.delete_memory_entry("test_api", "facts", own_id))
 
     def test_lazy_init(self):
         """Test dass get_client() ohne init() funktioniert."""

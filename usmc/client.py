@@ -22,7 +22,7 @@ import sqlite3
 import re
 from pathlib import Path
 from typing import Optional, List, Dict, Iterable, Tuple, Any
-from datetime import datetime
+from datetime import datetime, timezone
 
 from . import memory_union, schema
 from .lesson_contract import (
@@ -840,6 +840,105 @@ class USMCClient:
             return [_lesson_dict(row) for row in rows]
         finally:
             self._close_conn(conn)
+
+    def list_agent_memory(self, agent_id: str, memory_type: str) -> List[Dict]:
+        """Lists every stored entry of one type for an explicit agent.
+
+        ``agent_id`` is required so this management operation never falls back
+        to a cross-agent query. Supported types are ``facts``, ``working``,
+        and ``lessons``. Inactive working notes and lessons are included.
+        """
+        if not isinstance(agent_id, str) or not agent_id.strip():
+            raise ValueError("agent_id must be a non-empty string")
+
+        columns = {
+            "facts": (
+                "id, category, key, value, confidence, source, agent_id, "
+                "created_at, updated_at"
+            ),
+            "working": (
+                "id, type, content, priority, tags, agent_id, is_active, "
+                "created_at, updated_at"
+            ),
+            "lessons": _LESSON_SELECT,
+        }
+        order_by = {
+            "facts": "category, key, id",
+            "working": "priority DESC, created_at DESC, id DESC",
+            "lessons": "created_at DESC, id DESC",
+        }
+        if memory_type not in columns:
+            raise ValueError("memory_type must be 'facts', 'working', or 'lessons'")
+
+        conn = self._get_conn()
+        try:
+            cursor = conn.execute(
+                f"SELECT {columns[memory_type]} FROM {self._table(memory_type)} "
+                f"WHERE agent_id = ? ORDER BY {order_by[memory_type]}",
+                (agent_id,),
+            )
+            names = [column[0] for column in cursor.description]
+            return [dict(zip(names, row)) for row in cursor.fetchall()]
+        finally:
+            self._close_conn(conn)
+
+    def delete_memory_entry(
+        self, agent_id: str, memory_type: str, entry_id: int
+    ) -> bool:
+        """Deletes one entry only when its ID belongs to the explicit agent.
+
+        The type is restricted to ``facts``, ``working``, or ``lessons`` and
+        the delete always matches both the stable row ID and ``agent_id``.
+        """
+        if not isinstance(agent_id, str) or not agent_id.strip():
+            raise ValueError("agent_id must be a non-empty string")
+        tables = {"facts": "facts", "working": "working", "lessons": "lessons"}
+        if memory_type not in tables:
+            raise ValueError("memory_type must be 'facts', 'working', or 'lessons'")
+        if not isinstance(entry_id, int) or isinstance(entry_id, bool):
+            raise ValueError("entry_id must be an integer")
+
+        conn = self._get_conn()
+        try:
+            cursor = conn.execute(
+                f"DELETE FROM {self._table(tables[memory_type])} "
+                "WHERE id = ? AND agent_id = ?",
+                (entry_id, agent_id),
+            )
+            conn.commit()
+            return cursor.rowcount > 0
+        finally:
+            self._close_conn(conn)
+
+    def export_agent_memory(
+        self, agent_id: str, include_shared: bool = False
+    ) -> Dict:
+        """Exports one agent's memory as a JSON-serializable structure.
+
+        Entries owned by ``agent_id='default'`` are shared and are omitted
+        unless ``include_shared`` is explicitly true.
+        """
+        if not isinstance(agent_id, str) or not agent_id.strip():
+            raise ValueError("agent_id must be a non-empty string")
+
+        export = {
+            "schema": "usmc.agent-memory-export.v1",
+            "agent_id": agent_id,
+            "exported_at": datetime.now(timezone.utc).isoformat(),
+            "entries": {
+                memory_type: self.list_agent_memory(agent_id, memory_type)
+                for memory_type in ("facts", "working", "lessons")
+            },
+        }
+        if include_shared and agent_id != "default":
+            export["shared"] = {
+                "agent_id": "default",
+                "entries": {
+                    memory_type: self.list_agent_memory("default", memory_type)
+                    for memory_type in ("facts", "working", "lessons")
+                },
+            }
+        return export
 
     def get_lesson(self, lesson_id: int) -> Optional[Dict]:
         """Retrieve a single lesson with provenance and signal state.

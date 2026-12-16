@@ -22,6 +22,10 @@ USMC is a Python package and CLI that stores facts, lessons, working notes, and 
 
 By default, the database path is `~/.usmc/usmc_memory.db`. Set `USMC_DB` or pass `--db` to choose another path; custom paths are used as supplied. USMC does not automatically prune stored records. Choose a suitable local path and manage its permissions, backups, and retention for your use case.
 
+## Agent-scoped memory
+
+`agent_id='default'` denotes the shared pool. Agent-scoped listing, deletion, and export require an explicit agent ID; deletion uses `delete_memory_entry(agent_id, memory_type, entry_id)`. Exports include `default` entries only when the caller opts in with `include_shared=True`; exporting `default` itself does not duplicate its entries in `shared`.
+
 ```mermaid
 graph LR
   subgraph Agents["Autonomous Agents"]
