@@ -4,6 +4,11 @@ All notable changes to USMC are documented here.
 
 ## Unreleased
 
+### 2026-12-16 — Agent-scoped memory operations
+
+- Added explicit agent-scoped listing, deletion by stable entry ID with `delete_memory_entry(agent_id, memory_type, entry_id)`, and JSON-compatible per-agent export with opt-in shared `default` entries in the USMC client and API.
+- Documented `agent_id='default'` as the shared pool in the English and German entry guides; kept the package version unchanged.
+
 ### 2026-11-18 — World-Set 11-language entry-guide localization
 
 - Added concise root entry guides for French (`README_fr.md`), Portuguese (`README_pt.md`), Russian (`README_ru.md`), Simplified Chinese (`README_zh.md`), Japanese (`README_ja.md`), Arabic (`README_ar.md`), Hindi (`README_hi.md`), and Bengali (`README_bn.md`) with 11-language reciprocal navigation, localized Mermaid overview diagrams, Code of Conduct links, and preserved legacy section anchors (`#sec-01`..`#sec-18`).

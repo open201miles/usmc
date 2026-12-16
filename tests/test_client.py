@@ -3,6 +3,7 @@
 Tests fuer USMCClient
 """
 
+import json
 import os
 import tempfile
 import unittest
@@ -199,6 +200,99 @@ class TestUSMCClient(unittest.TestCase):
         opus_facts = agent_a.get_facts(category="project", agent_id="opus")
         self.assertEqual(len(opus_facts), 1)
         self.assertEqual(opus_facts[0]['value'], 'Python')
+
+    def test_agent_memory_listing_requires_agent_and_scopes_all_types(self):
+        other = USMCClient(db_path=self.db_path, agent_id="other_agent")
+        self.client.add_fact("project", "owner", "test_agent")
+        other.add_fact("project", "owner", "other_agent")
+        self.client.add_working("test_agent note")
+        other.add_working("other_agent note")
+        self.client.add_lesson("test_agent lesson", "p", "s")
+        other.add_lesson("other_agent lesson", "p", "s")
+
+        for memory_type in ("facts", "working", "lessons"):
+            own = self.client.list_agent_memory("test_agent", memory_type)
+            foreign = self.client.list_agent_memory("other_agent", memory_type)
+            self.assertEqual(len(own), 1)
+            self.assertEqual(len(foreign), 1)
+            self.assertTrue(all(row["agent_id"] == "test_agent" for row in own))
+            self.assertTrue(all(row["agent_id"] == "other_agent" for row in foreign))
+            self.assertIsInstance(own[0]["id"], int)
+
+        with self.assertRaises(TypeError):
+            self.client.list_agent_memory(memory_type="facts")
+        with self.assertRaises(ValueError):
+            self.client.list_agent_memory("", "facts")
+
+    def test_delete_memory_entry_is_limited_to_owner_and_type(self):
+        other = USMCClient(db_path=self.db_path, agent_id="other_agent")
+        self.client.add_fact("project", "delete", "owned")
+        self.client.add_working("owned note")
+        self.client.add_lesson("owned lesson", "p", "s")
+
+        for memory_type in ("facts", "working", "lessons"):
+            entry_id = self.client.list_agent_memory("test_agent", memory_type)[0]["id"]
+            self.assertFalse(
+                other.delete_memory_entry("other_agent", memory_type, entry_id)
+            )
+            self.assertEqual(
+                len(self.client.list_agent_memory("test_agent", memory_type)), 1
+            )
+            self.assertTrue(
+                self.client.delete_memory_entry("test_agent", memory_type, entry_id)
+            )
+            self.assertFalse(
+                self.client.delete_memory_entry("test_agent", memory_type, entry_id)
+            )
+
+        default = USMCClient(db_path=self.db_path, agent_id="default")
+        default.add_fact("project", "shared", "shared value")
+        shared_id = default.list_agent_memory("default", "facts")[0]["id"]
+        self.assertFalse(other.delete_memory_entry("other_agent", "facts", shared_id))
+        self.assertEqual(len(default.list_agent_memory("default", "facts")), 1)
+
+    def test_export_agent_memory_excludes_shared_until_requested(self):
+        other = USMCClient(db_path=self.db_path, agent_id="other_agent")
+        default = USMCClient(db_path=self.db_path, agent_id="default")
+        self.client.add_fact("project", "scope", "test_agent")
+        self.client.add_working("test_agent note")
+        self.client.add_lesson("test_agent lesson", "p", "s")
+        other.add_fact("project", "scope", "other_agent")
+        other.add_working("other_agent note")
+        other.add_lesson("other_agent lesson", "p", "s")
+        default.add_fact("project", "scope", "default shared")
+        default.add_working("default shared note")
+        default.add_lesson("default shared lesson", "p", "s")
+
+        exported = self.client.export_agent_memory("test_agent")
+        self.assertEqual(exported["schema"], "usmc.agent-memory-export.v1")
+        self.assertEqual(exported["agent_id"], "test_agent")
+        self.assertNotIn("shared", exported)
+        for memory_type in ("facts", "working", "lessons"):
+            self.assertEqual(len(exported["entries"][memory_type]), 1)
+            self.assertEqual(
+                exported["entries"][memory_type][0]["agent_id"], "test_agent"
+            )
+
+        with_shared = self.client.export_agent_memory("test_agent", include_shared=True)
+        self.assertEqual(with_shared["shared"]["agent_id"], "default")
+        for memory_type in ("facts", "working", "lessons"):
+            self.assertEqual(len(with_shared["shared"]["entries"][memory_type]), 1)
+            self.assertEqual(
+                with_shared["shared"]["entries"][memory_type][0]["agent_id"],
+                "default",
+            )
+            self.assertNotIn(
+                "other_agent",
+                [row["agent_id"] for row in with_shared["entries"][memory_type]],
+            )
+        self.assertEqual(json.loads(json.dumps(with_shared)), with_shared)
+
+        default_export = default.export_agent_memory("default", include_shared=True)
+        self.assertNotIn("shared", default_export)
+        for memory_type in ("facts", "working", "lessons"):
+            self.assertEqual(len(default_export["entries"][memory_type]), 1)
+            self.assertEqual(default_export["entries"][memory_type][0]["agent_id"], "default")
 
     # ── Status ─────────────────────────────────────────────────
 
