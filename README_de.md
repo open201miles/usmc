@@ -22,6 +22,10 @@ USMC ist ein Python-Paket mit CLI. Es speichert Fakten, Lessons Learned, Arbeits
 
 Standardmäßig liegt die Datenbank unter `~/.usmc/usmc_memory.db`. Mit `USMC_DB` oder `--db` lässt sich ein anderer Pfad wählen; benutzerdefinierte Pfade werden wie angegeben verwendet. USMC löscht gespeicherte Datensätze nicht automatisch. Wähle einen geeigneten lokalen Pfad und verwalte Berechtigungen, Sicherungen und Aufbewahrung passend zum Einsatz.
 
+## Agentengebundener Speicher
+
+`agent_id='default'` bezeichnet den gemeinsamen Bestand. Agentenbezogene Listen, Löschungen und Exporte erfordern eine ausdrücklich angegebene Agenten-ID; gelöscht wird über `delete_memory_entry(agent_id, memory_type, entry_id)`. Ein Export enthält `default`-Einträge nur mit ausdrücklicher Anforderung über `include_shared=True`; beim Export von `default` werden die Einträge nicht doppelt in `shared` angehängt.
+
 ```mermaid
 graph LR
   subgraph Agents["Autonome Agenten"]
