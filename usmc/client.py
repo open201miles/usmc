@@ -11,7 +11,7 @@ for backwards compatibility; see ``usmc.RUNTIME_LANGUAGE``.
 Methods:
     add_fact(), get_facts(), add_lesson(), get_lessons(),
     add_working(), get_working(), start_session(), end_session(),
-    generate_context(), get_changes_since()
+    generate_context(), read_agent_context(), get_changes_since()
 
 Author: Lukas Geiger
 License: MIT
@@ -188,6 +188,8 @@ class USMCClient:
         self._is_memory = str(db_path) == ':memory:'
         self.db_path = db_path if self._is_memory else Path(db_path)
         self.agent_id = agent_id
+        # A later api.set_agent() must never rebind the scoped reader.
+        self._context_agent_id = agent_id
         self._shared_conn = None  # Fuer :memory: DBs
         if not self._is_memory:
             self.db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1461,6 +1463,126 @@ class USMCClient:
     # ═══════════════════════════════════════════════════════════════
     # Context Generation
     # ═══════════════════════════════════════════════════════════════
+
+    def read_agent_context(
+        self, *, verified_agent_id: str, mode: str,
+        verified_shared_id: Optional[str] = None, working_only: bool = False,
+        max_items: Optional[int] = 5, grep: Optional[str] = None,
+    ) -> Dict[str, Dict[str, List[Dict]]]:
+        """Read one snapshot under the agent's assigned memory permissions.
+
+        A trusted host authenticates the agent and resolves its assigned
+        mode and shared pool. Without a grant it must skip this call.
+        Never forward request fields as these identities. The
+        private ID must match this client's original and current agent at
+        entry. Use a dedicated client per agent. Shared reads require an
+        explicit pool, either "default" or a reserved team:<token> ID.
+
+        Return only the requested sections ("private", "shared", or both).
+        Each contains "working" and, unless working_only, "facts" and
+        "lessons". A missing match gives an empty list. The optional literal
+        search precedes each per-section, per-kind limit (1..100). Only
+        working_only=True accepts max_items=None for all active notes.
+        Invalid inputs raise ValueError. Database and integrity errors
+        propagate without falling back to an unscoped read.
+        """
+        initial, current = self._context_agent_id, self.agent_id
+        if (
+            type(verified_agent_id) is not str or not verified_agent_id
+            or not verified_agent_id.isprintable()
+            or any(c.isspace() for c in verified_agent_id)
+            or verified_agent_id.casefold() == "default"
+            or verified_agent_id.casefold().startswith("team:")
+            or type(initial) is not str or type(current) is not str
+            or verified_agent_id != initial or verified_agent_id != current
+        ):
+            raise ValueError("A matching private agent identity is required")
+        if type(mode) is not str or mode not in ("private", "shared", "both"):
+            raise ValueError("mode must be private, shared or both")
+        if mode != "private" or verified_shared_id is not None:
+            if type(verified_shared_id) is not str or not re.fullmatch(
+                r"default|team:[A-Za-z0-9._-]{1,128}", verified_shared_id
+            ):
+                raise ValueError("An explicit verified shared pool is required")
+        if type(working_only) is not bool:
+            raise ValueError("working_only must be a boolean")
+        if not (working_only and max_items is None) and (
+            type(max_items) is not int or not 1 <= max_items <= 100
+        ):
+            raise ValueError("max_items must be 1..100 or None for working notes only")
+        if grep is not None and (type(grep) is not str or not grep.strip() or "\x00" in grep):
+            raise ValueError("grep must be a non-empty search string")
+
+        owners = {}
+        if mode in ("private", "both"):
+            owners["private"] = verified_agent_id
+        if mode in ("shared", "both"):
+            owners["shared"] = verified_shared_id
+
+        # Do not recreate a missing file or request a journal-mode change.
+        conn = self._shared_conn if self._is_memory else sqlite3.connect(
+            self.db_path.resolve().as_uri() + "?mode=ro", uri=True
+        )
+        try:
+            if not self._is_memory:
+                conn.execute("BEGIN")
+            return {
+                section: self._read_context_section(conn, owner, working_only, max_items, grep)
+                for section, owner in owners.items()
+            }
+        finally:
+            self._close_conn(conn)
+
+    def _read_context_section(
+        self, conn: sqlite3.Connection, owner: str, working_only: bool,
+        max_items: Optional[int], grep: Optional[str],
+    ) -> Dict[str, List[Dict]]:
+        """Select by exact owner in SQL, before filtering and limiting."""
+        def select(kind, columns, eligible, search, order):
+            where = f"agent_id COLLATE BINARY = ? AND {eligible}"
+            params = [owner]
+            match, terms = self._grep_filter(grep, search)
+            if match:
+                where += f" AND {match}"
+                params.extend(terms)
+            query = f"SELECT {columns} FROM {self._table(kind)} WHERE {where} ORDER BY {order}"
+            if max_items is not None:
+                query += " LIMIT ?"
+                params.append(max_items)
+            cursor = conn.execute(query, params)
+            names = [col[0] for col in cursor.description]
+            return [dict(zip(names, row)) for row in cursor]
+
+        active = "is_active = 1"
+        if self._union:
+            active += " AND (expires_at IS NULL OR julianday(expires_at) > julianday('now'))"
+        notes = select(
+            "working", "id, type, content, priority, tags, agent_id, created_at",
+            active, ["content"], "priority DESC, created_at DESC, id DESC",
+        )
+        if working_only:
+            return {"working": notes}
+
+        facts = select(
+            "facts", "id, category, key, value, confidence, agent_id",
+            "confidence >= 0.7", ["key", "value"], "category, confidence DESC, key, id",
+        )
+        lessons = select(
+            "lessons", _LESSON_SELECT,
+            "is_active = 1 AND editorial_status IN ('legacy', 'approved') "
+            "AND privacy_scope IN ('local', 'private') AND sensitive_source = 0",
+            ["title", "problem", "solution"],
+            "CASE severity WHEN 'critical' THEN 1 WHEN 'high' THEN 2 "
+            "WHEN 'medium' THEN 3 WHEN 'low' THEN 4 ELSE 5 END, created_at DESC, id DESC",
+        )
+        for lesson in lessons:
+            _assert_keyed_lesson_integrity(lesson)
+        fields = ("id", "category", "severity", "title", "solution", "agent_id")
+        return {
+            "working": notes,
+            "facts": facts,
+            "lessons": [{field: row[field] for field in fields} for row in lessons],
+        }
 
     def generate_context(self, max_items: int = 5) -> str:
         """

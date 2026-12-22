@@ -26,6 +26,35 @@ Standardmäßig liegt die Datenbank unter `~/.usmc/usmc_memory.db`. Mit `USMC_DB
 
 `agent_id='default'` bezeichnet den gemeinsamen Bestand. Agentenbezogene Listen, Löschungen und Exporte erfordern eine ausdrücklich angegebene Agenten-ID; gelöscht wird über `delete_memory_entry(agent_id, memory_type, entry_id)`. Ein Export enthält `default`-Einträge nur mit ausdrücklicher Anforderung über `include_shared=True`; beim Export von `default` werden die Einträge nicht doppelt in `shared` angehängt.
 
+### Gedächtnisrechte beim Anlegen eines Agenten festlegen
+
+Lege den Modus beim Anlegen des Agenten in seinen Berechtigungen fest. Vor dem Lesen prüft der Host die aktuelle Berechtigung und leitet die Gruppenkennung aus der bestätigten Mitgliedschaft ab. Fehlt die Berechtigung oder wurde sie entzogen, ruft der Host USMC gar nicht auf. Übernimm Kennung, Gruppe und Modus niemals ungeprüft aus dem Browser oder vom Modell.
+
+```python
+from usmc import USMCClient
+
+def agent_notes(db_path, authenticated_agent_id, grant):
+    if grant is None:
+        return {}
+    client = USMCClient(db_path=db_path, agent_id=authenticated_agent_id)
+    return client.read_agent_context(
+        verified_agent_id=authenticated_agent_id, mode=grant.mode,
+        verified_shared_id=grant.team_id, working_only=True, max_items=None,
+    )
+```
+
+| Erforderlicher Modus | Zurückgegebene Bereiche |
+|---|---|
+| `private` | `private` für den geprüften Agenten |
+| `shared` | `shared` für einen freigegebenen gemeinsamen Bestand |
+| `both` | Getrennte Bereiche `private` und `shared` |
+
+Die Modi `shared` und `both` erfordern eine ausdrücklich gesetzte `verified_shared_id`. Für eine Gerätegruppe übergibt der Host `team:<token>` und erhält im gemeinsamen Bereich ausschließlich die Daten dieser Gruppe. Das Kürzel besteht aus 1 bis 128 ASCII-Buchstaben, Ziffern, Punkten, Unterstrichen oder Bindestrichen. Reserviere diesen Namensraum für Gruppen. Andere Hosts können den allgemeinen Bestand ausdrücklich mit `"default"` wählen. Die private Kennung muss zu Beginn des Abrufs mit der ursprünglichen und der aktuellen Client-Kennung übereinstimmen. Leere und reservierte Kennungen sowie Kennungen mit Leerraum oder nicht druckbaren Zeichen sind ungültig.
+
+Jeder Bereich enthält unter `working` die aktiven Notizen, absteigend nach Priorität, Erstellungszeit und ID sortiert. Hinzu kommen standardmäßig `facts` ab einer Konfidenz von 0,7 und aktive, nicht sensible `lessons` mit Status `legacy` oder `approved` und Geltungsbereich `local` oder `private`. Die wörtliche Teilstringsuche mit `grep` erfolgt vor der Begrenzung auf 1 bis 100 Treffer je Bereich und Art (Standard 5). Mit `working_only=True` und ausdrücklich gesetztem `max_items=None` erhältst du alle aktiven Notizen. Bei fehlenden Treffern bleiben die Listen leer. Ungültige Eingaben und Datenbankfehler lösen Ausnahmen aus.
+
+Der Abruf legt keine Einträge, Auslieferungen oder Berechtigungen an. Beim Erzeugen des Clients gelten weiterhin die üblichen Regeln für Einrichtung und Migration. Allgemeine Aufrufe wie `generate_context()`, `api.context()` und `deliver_lessons()` können mehrere Agenten einbeziehen. Der Host muss den Zugriff darauf und auf die SQLite-Datei separat regeln.
+
 ```mermaid
 graph LR
   subgraph Agents["Autonome Agenten"]

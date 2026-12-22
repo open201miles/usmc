@@ -4,6 +4,10 @@ All notable changes to USMC are documented here.
 
 ## Unreleased
 
+### 2026-12-22 — Context for assigned agent permissions
+
+- Added `USMCClient.read_agent_context()` for explicit private, shared or separate combined results. Hosts can select one authorized team pool and request all active working notes. Existing general reads and exports retain their behavior.
+
 ### 2026-12-16 — Agent-scoped memory operations
 
 - Added explicit agent-scoped listing, deletion by stable entry ID with `delete_memory_entry(agent_id, memory_type, entry_id)`, and JSON-compatible per-agent export with opt-in shared `default` entries in the USMC client and API.

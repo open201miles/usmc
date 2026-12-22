@@ -26,6 +26,35 @@ By default, the database path is `~/.usmc/usmc_memory.db`. Set `USMC_DB` or pass
 
 `agent_id='default'` denotes the shared pool. Agent-scoped listing, deletion, and export require an explicit agent ID; deletion uses `delete_memory_entry(agent_id, memory_type, entry_id)`. Exports include `default` entries only when the caller opts in with `include_shared=True`; exporting `default` itself does not duplicate its entries in `shared`.
 
+### Assign memory permissions when creating an agent
+
+Set the memory mode in the agent's permissions at creation. Before reading, the host checks the current grant and derives any team ID from trusted membership data. If permission is absent or revoked, skip USMC entirely. Never forward browser or model input as an identity, group or mode.
+
+```python
+from usmc import USMCClient
+
+def agent_notes(db_path, authenticated_agent_id, grant):
+    if grant is None:
+        return {}
+    client = USMCClient(db_path=db_path, agent_id=authenticated_agent_id)
+    return client.read_agent_context(
+        verified_agent_id=authenticated_agent_id, mode=grant.mode,
+        verified_shared_id=grant.team_id, working_only=True, max_items=None,
+    )
+```
+
+| Required mode | Returned sections |
+|---|---|
+| `private` | `private` for the verified agent |
+| `shared` | `shared` for one authorized pool |
+| `both` | Separate `private` and `shared` sections |
+
+Both `shared` and `both` require an explicit `verified_shared_id`. Device hosts must supply `team:<token>` (1–128 ASCII letters, digits, dots, underscores or hyphens) to select only that team. Reserve this namespace for groups. Other hosts can explicitly select the general pool with `"default"`. The private ID must match the client's initial and current agent at entry. Empty, whitespace-containing, nonprintable and reserved IDs fail validation.
+
+Each section contains `working` with active notes ordered by descending priority, creation time and ID. By default it also includes `facts` with confidence ≥ 0.7 and active, non-sensitive `lessons` with status `legacy` or `approved` and scope `local` or `private`. Use `grep` for a literal substring search before the limit of 1–100 per section and kind (default 5). Only `working_only=True` accepts explicit `max_items=None` to retrieve all active notes. Empty matches return empty lists. Invalid inputs and database errors raise exceptions.
+
+The read adds no records, delivery events or permissions. Client initialization retains its usual setup and migration behavior. Existing general calls such as `generate_context()`, `api.context()` and `deliver_lessons()` can span agents. The host must enforce access to those calls and to the SQLite file separately.
+
 ```mermaid
 graph LR
   subgraph Agents["Autonomous Agents"]
