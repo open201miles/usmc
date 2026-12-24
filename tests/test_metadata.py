@@ -148,7 +148,7 @@ class TestMetadataContract(unittest.TestCase):
         self.assertIn("## Deutsch", text)
         self.assertIn("## English", text)
         self.assertIn("https://github.com/open201miles/usmc/security/advisories/new", text)
-        self.assertIn("security@ellmos.ai", text)
+        self.assertIn("kontakt@lukas-geiger-ai.de", text)
 
     def test_project_version_and_changelog_release_history(self):
         self.assertEqual(usmc.__version__, "0.3.0")
@@ -252,7 +252,7 @@ class TestMetadataContract(unittest.TestCase):
         coc_text = coc_path.read_text(encoding="utf-8")
         self.assertIn("## English", coc_text)
         self.assertIn("## Deutsch", coc_text)
-        self.assertIn("security@ellmos.ai", coc_text)
+        self.assertIn("kontakt@lukas-geiger-ai.de", coc_text)
         for name in WORLD_SET_READMES:
             text = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn("CODE_OF_CONDUCT.md", text, f"{name} must link CODE_OF_CONDUCT.md")
