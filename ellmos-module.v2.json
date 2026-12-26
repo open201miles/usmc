@@ -8,6 +8,11 @@
   "kind": "library",
   "status": "active",
   "visibility": "public",
+  "languages": ["de", "en", "es", "fr", "pt", "ru", "zh", "ja", "ar", "hi", "bn"],
+  "docs": {
+    "readme": "README.md",
+    "doc_de": "README_de.md"
+  },
   "provides": [
     "memory.curated",
     "memory.facade"
