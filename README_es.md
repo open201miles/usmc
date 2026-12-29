@@ -3,6 +3,7 @@
 # USMC — United Shared Memory Client
 
 [![CI](https://github.com/open201miles/usmc/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/usmc/actions/workflows/ci.yml)
+[![Pruebas](https://img.shields.io/badge/Pruebas-pytest-blue.svg)](tests/)
 [![Dependabot](https://img.shields.io/badge/Dependabot-activo-brightgreen.svg)](.github/dependabot.yml)
 [![Licencia MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
