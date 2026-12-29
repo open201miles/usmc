@@ -11,7 +11,7 @@ license = "MIT"
 license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md", "THIRD_PARTY_LICENSES.txt"]
 requires-python = ">=3.10"
 authors = [
-    { name = "Lukas Geiger", email = "lukas@lukisch.dev" }
+    { name = "Lukas Geiger", email = "kontakt@lukas-geiger-ai.de" }
 ]
 keywords = [
     "agent-framework",
